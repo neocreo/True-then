@@ -3,10 +3,13 @@
 
   var form = document.getElementById("birth-form");
   var birthInput = document.getElementById("birth-year");
+  var regionSelect = document.getElementById("region");
+  var startAgeSelect = document.getElementById("start-age");
   var gradAgeSelect = document.getElementById("grad-age");
   var errorEl = document.getElementById("form-error");
   var results = document.getElementById("results");
   var bornOut = document.getElementById("born-out");
+  var startOut = document.getElementById("start-out");
   var gradYearOut = document.getElementById("grad-year-out");
   var eraLabel = document.getElementById("era-label");
   var yearsSinceEl = document.getElementById("years-since");
@@ -17,7 +20,36 @@
   var onlyAfterToggle = document.getElementById("only-after");
 
   var currentYear = new Date().getFullYear();
-  var state = { birthYear: null, gradYear: null, activeSubject: SUBJECTS[0].id };
+  var state = { birthYear: null, startYear: null, gradYear: null, activeSubject: SUBJECTS[0].id };
+
+  function fillSelect(sel, from, to, selected) {
+    sel.innerHTML = "";
+    for (var v = from; v <= to; v++) {
+      var opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      if (v === selected) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
+
+  function initForm() {
+    regionSelect.innerHTML = "";
+    REGIONS.forEach(function (r) {
+      var opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = r.name;
+      regionSelect.appendChild(opt);
+    });
+    applyRegionDefaults();
+    regionSelect.addEventListener("change", applyRegionDefaults);
+  }
+
+  function applyRegionDefaults() {
+    var region = REGIONS.find(function (r) { return r.id === regionSelect.value; }) || REGIONS[0];
+    fillSelect(startAgeSelect, 4, 8, region.startAge);
+    fillSelect(gradAgeSelect, 15, 21, region.gradAge);
+  }
 
   function allFacts() {
     var list = [];
@@ -137,6 +169,7 @@
   function handleSubmit(ev) {
     ev.preventDefault();
     var birthYear = parseInt(birthInput.value, 10);
+    var startAge = parseInt(startAgeSelect.value, 10);
     var gradAge = parseInt(gradAgeSelect.value, 10);
 
     if (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear - 15) {
@@ -144,13 +177,20 @@
       errorEl.hidden = false;
       return;
     }
+    if (gradAge <= startAge) {
+      errorEl.textContent = "Graduation age must be higher than the school start age.";
+      errorEl.hidden = false;
+      return;
+    }
     errorEl.hidden = true;
 
     state.birthYear = birthYear;
+    state.startYear = birthYear + startAge;
     state.gradYear = birthYear + gradAge;
     applyEraTheme(state.gradYear);
 
     bornOut.textContent = birthYear;
+    startOut.textContent = state.startYear;
     gradYearOut.textContent = state.gradYear;
     yearsSinceEl.textContent = Math.max(currentYear - state.gradYear, 0);
 
@@ -166,4 +206,5 @@
 
   form.addEventListener("submit", handleSubmit);
   onlyAfterToggle.addEventListener("change", renderCards);
+  initForm();
 })();

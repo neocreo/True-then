@@ -20,12 +20,12 @@
       <label for="birth-year">Birth year</label>
       <input id="birth-year" name="birth-year" type="number" min="1900" max="2012"
              placeholder="e.g. 1985" required inputmode="numeric" />
+      <label for="region">Region</label>
+      <select id="region" name="region"></select>
+      <label for="start-age">Started school at age</label>
+      <select id="start-age" name="start-age"></select>
       <label for="grad-age">Graduated at age</label>
-      <select id="grad-age" name="grad-age">
-        <option value="17">17</option>
-        <option value="18" selected>18</option>
-        <option value="19">19</option>
-      </select>
+      <select id="grad-age" name="grad-age"></select>
       <button type="submit">Calculate</button>
       <p id="form-error" class="form-error" role="alert" hidden></p>
     </form>
@@ -34,7 +34,7 @@
   <main id="results" class="results" hidden>
     <section class="graduation-banner">
       <div>
-        <p class="banner-label">Born <span id="born-out"></span> &rarr; graduated high school in</p>
+        <p class="banner-label">Born <span id="born-out"></span> &middot; started school c. <span id="start-out"></span> &rarr; graduated high school in</p>
         <p class="grad-year" id="grad-year-out"></p>
         <p class="era-label" id="era-label" hidden></p>
       </div>
@@ -55,7 +55,9 @@
     <section id="cards" class="cards" aria-live="polite"></section>
 
     <p class="disclaimer">
-      Graduation year assumes starting school around age 6 (US-style). &ldquo;Disproven&rdquo;
+      Graduation year = birth year + graduation age; started-school year = birth
+      year + start age. Region presets are typical defaults for that region &mdash;
+      adjust the ages to match your own schooling. &ldquo;Disproven&rdquo;
       years are approximate consensus years, not exact dates. This is educational
       entertainment, not a history dissertation.
     </p>

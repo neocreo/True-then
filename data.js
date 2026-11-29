@@ -497,3 +497,11 @@ const ERAS = [
   { id: "flat",       name: "Flat design",                           from: 2013, to: 2019, breakYear: 2013, note: "iOS 7 (2013) and Material Design killed skeuomorphism" },
   { id: "modern",     name: "Contemporary dark / glass",             from: 2020, to: 2200, breakYear: 2020, note: "dark mode and glassmorphism mainstream from 2020" }
 ];
+
+const REGIONS = [
+  { id: "north-america", name: "North America", startAge: 6, gradAge: 18, note: "kindergarten at ~6, 12 grades; graduates at ~17–18" },
+  { id: "europe",        name: "Europe",        startAge: 6, gradAge: 19, note: "primary at ~6–7; secondary ends at ~18–19 depending on country" },
+  { id: "south-america", name: "South America", startAge: 6, gradAge: 17, note: "primary at ~6; secondary (e.g. ensino médio) ends at ~17–18" },
+  { id: "asia",          name: "Asia",          startAge: 6, gradAge: 18, note: "primary at ~5–6; high school ends at ~18" },
+  { id: "africa",        name: "Africa",        startAge: 7, gradAge: 19, note: "systems vary widely by country; secondary often ends at ~18–19" }
+];

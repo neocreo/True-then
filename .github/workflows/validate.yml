@@ -59,6 +59,23 @@ jobs:
           });
           console.log('OK: ' + E.length + ' contiguous eras, all with CSS themes');
           "
+      - name: Validate regions table
+        run: |
+          node -e "
+          const fs = require('fs');
+          eval(fs.readFileSync('data.js', 'utf8') + '; globalThis.__R = REGIONS;');
+          const R = globalThis.__R;
+          if (!Array.isArray(R) || R.length < 3) throw new Error('REGIONS missing or too small');
+          const seen = new Set();
+          R.forEach(r => {
+            if (seen.has(r.id)) throw new Error('duplicate region: ' + r.id);
+            seen.add(r.id);
+            if (!r.name || !r.note) throw new Error('missing fields: ' + r.id);
+            if (!Number.isInteger(r.startAge) || !Number.isInteger(r.gradAge)) throw new Error('ages not integers: ' + r.id);
+            if (r.startAge < 3 || r.startAge >= r.gradAge || r.gradAge > 22) throw new Error('bad ages: ' + r.id);
+          });
+          console.log('OK: ' + R.length + ' regions with sane default ages');
+          "
       - name: Check DOM ids referenced in app.js exist in index.html
         run: |
           missing=0
