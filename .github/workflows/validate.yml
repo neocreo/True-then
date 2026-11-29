@@ -1,0 +1,44 @@
+name: Validate site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check JavaScript
+        run: node --check app.js && node --check data.js
+      - name: Validate facts dataset
+        run: |
+          node -e "
+          const fs = require('fs');
+          eval(fs.readFileSync('data.js', 'utf8') + '; globalThis.__S = SUBJECTS;');
+          const S = globalThis.__S;
+          if (!Array.isArray(S) || S.length === 0) throw new Error('SUBJECTS missing');
+          let n = 0;
+          S.forEach(s => {
+            if (!s.id || !s.name || !Array.isArray(s.facts)) throw new Error('bad subject: ' + s.id);
+            s.facts.forEach(f => {
+              n++;
+              if (!f.myth || !f.reality || !Number.isInteger(f.since)) throw new Error('bad fact in ' + s.id);
+            });
+          });
+          console.log('OK: ' + S.length + ' subjects, ' + n + ' facts');
+          "
+      - name: Check DOM ids referenced in app.js exist in index.html
+        run: |
+          missing=0
+          for id in $(grep -o 'getElementById("[^"]*")' app.js | sed 's/.*"\(.*\)")/\1/'); do
+            grep -q "id=\"$id\"" index.html || { echo "MISSING id: $id"; missing=1; }
+          done
+          exit $missing
