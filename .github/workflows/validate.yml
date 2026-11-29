@@ -22,7 +22,7 @@ jobs:
         run: |
           node -e "
           const fs = require('fs');
-          eval(fs.readFileSync('data.js', 'utf8') + '; globalThis.__S = SUBJECTS;');
+          eval(fs.readFileSync('data.js', 'utf8') + '; globalThis.__S = SUBJECTS; globalThis.__E = ERAS;');
           const S = globalThis.__S;
           if (!Array.isArray(S) || S.length === 0) throw new Error('SUBJECTS missing');
           let n = 0;
@@ -34,6 +34,26 @@ jobs:
             });
           });
           console.log('OK: ' + S.length + ' subjects, ' + n + ' facts');
+          "
+      - name: Validate eras table and CSS coverage
+        run: |
+          node -e "
+          const fs = require('fs');
+          eval(fs.readFileSync('data.js', 'utf8') + '; globalThis.__E = ERAS;');
+          const E = globalThis.__E, css = fs.readFileSync('styles.css', 'utf8');
+          if (!Array.isArray(E) || E.length === 0) throw new Error('ERAS missing');
+          let prev = null;
+          const seen = new Set();
+          E.forEach(e => {
+            if (seen.has(e.id)) throw new Error('duplicate era id: ' + e.id);
+            seen.add(e.id);
+            if (!Number.isInteger(e.from) || !Number.isInteger(e.to) || e.to < e.from) throw new Error('bad range: ' + e.id);
+            if (prev !== null && e.from !== prev + 1) throw new Error('gap/overlap before era: ' + e.id);
+            if (!e.name || !Number.isInteger(e.breakYear) || !e.note) throw new Error('missing fields: ' + e.id);
+            if (e.id !== 'modern' && !css.includes('data-era=\"' + e.id + '\"')) throw new Error('no CSS theme for era: ' + e.id);
+            prev = e.to;
+          });
+          console.log('OK: ' + E.length + ' contiguous eras, all with CSS themes');
           "
       - name: Check DOM ids referenced in app.js exist in index.html
         run: |

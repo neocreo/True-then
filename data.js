@@ -303,3 +303,18 @@ const SUBJECTS = [
     ]
   }
 ];
+
+const ERAS = [
+  { id: "deco",       name: "Art Deco",                              from: 1920, to: 1939, breakYear: 1925, note: "popularised at the 1925 Paris Exposition des Arts Décoratifs" },
+  { id: "wartime",    name: "Wartime modernism (poster propaganda)", from: 1940, to: 1949, breakYear: 1940, note: "bold propaganda-poster graphics of the 1940s" },
+  { id: "midcentury", name: "Mid-Century Modern",                    from: 1950, to: 1956, breakYear: 1950, note: "postwar boom: atomic shapes, pastels, friendly geometry" },
+  { id: "swiss",      name: "Swiss / International Typographic Style", from: 1957, to: 1966, breakYear: 1957, note: "Helvetica (1957) and the strict grid took over" },
+  { id: "psychedelic", name: "Psychedelic",                          from: 1967, to: 1975, breakYear: 1967, note: "Summer of Love, 1967" },
+  { id: "punk",       name: "Punk / new wave",                       from: 1976, to: 1980, breakYear: 1976, note: "punk graphics exploded in 1976" },
+  { id: "memphis",    name: "Memphis / postmodern 80s",              from: 1981, to: 1989, breakYear: 1981, note: "Memphis Milano founded by Ettore Sottsass, 1981" },
+  { id: "grunge",     name: "Grunge",                                from: 1990, to: 1996, breakYear: 1991, note: "Seattle scene and Nirvana's Nevermind, 1991" },
+  { id: "y2k",        name: "Y2K / techno chrome",                   from: 1997, to: 2003, breakYear: 1997, note: "chrome, gloss and cyber graphics peak toward 2000" },
+  { id: "web20",      name: "Web 2.0",                               from: 2004, to: 2012, breakYear: 2004, note: "'Web 2.0' popularised at the 2004 O'Reilly conference; glossy aqua UI" },
+  { id: "flat",       name: "Flat design",                           from: 2013, to: 2019, breakYear: 2013, note: "iOS 7 (2013) and Material Design killed skeuomorphism" },
+  { id: "modern",     name: "Contemporary dark / glass",             from: 2020, to: 2200, breakYear: 2020, note: "dark mode and glassmorphism mainstream from 2020" }
+];
