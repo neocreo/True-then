@@ -86,6 +86,22 @@
         '<p class="school"><strong>Taught in school</strong>' + escapeHtml(f.myth) + "</p>" +
         '<p class="reality"><strong>What we know now</strong>' + escapeHtml(f.reality) + "</p>" +
         '<span class="badge ' + badge.cls + '">' + badge.text + "</span>";
+      if (Array.isArray(f.sources) && f.sources.length > 0) {
+        var src = document.createElement("div");
+        src.className = "sources";
+        var srcLabel = document.createElement("strong");
+        srcLabel.textContent = "Sources";
+        src.appendChild(srcLabel);
+        f.sources.forEach(function (s) {
+          var a = document.createElement("a");
+          a.href = s.url;
+          a.textContent = s.label;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          src.appendChild(a);
+        });
+        card.appendChild(src);
+      }
       cardsEl.appendChild(card);
     });
   }
