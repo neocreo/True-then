@@ -8,6 +8,7 @@
   var results = document.getElementById("results");
   var bornOut = document.getElementById("born-out");
   var gradYearOut = document.getElementById("grad-year-out");
+  var eraLabel = document.getElementById("era-label");
   var yearsSinceEl = document.getElementById("years-since");
   var afterCountEl = document.getElementById("after-count");
   var totalCountEl = document.getElementById("total-count");
@@ -97,6 +98,26 @@
       .replace(/"/g, "&quot;");
   }
 
+  function eraFor(gradYear) {
+    for (var i = 0; i < ERAS.length; i++) {
+      if (gradYear >= ERAS[i].from && gradYear <= ERAS[i].to) return ERAS[i];
+    }
+    return null;
+  }
+
+  function applyEraTheme(gradYear) {
+    var era = eraFor(gradYear);
+    if (era) {
+      document.body.setAttribute("data-era", era.id);
+      eraLabel.hidden = false;
+      eraLabel.textContent = "Theme: " + era.name + " — popularised c. " + era.breakYear + " (" + era.note + ")";
+    } else {
+      document.body.removeAttribute("data-era");
+      eraLabel.hidden = false;
+      eraLabel.textContent = "Graduated before the 1920s — keeping the neutral theme";
+    }
+  }
+
   function handleSubmit(ev) {
     ev.preventDefault();
     var birthYear = parseInt(birthInput.value, 10);
@@ -111,6 +132,7 @@
 
     state.birthYear = birthYear;
     state.gradYear = birthYear + gradAge;
+    applyEraTheme(state.gradYear);
 
     bornOut.textContent = birthYear;
     gradYearOut.textContent = state.gradYear;
