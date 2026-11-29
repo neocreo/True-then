@@ -1,0 +1,287 @@
+:root {
+  --bg: #0e1120;
+  --bg-soft: #171b31;
+  --card: #1a1f38;
+  --card-border: #2a3055;
+  --text: #eef1ff;
+  --muted: #9aa3c7;
+  --accent: #7c6cff;
+  --accent-2: #4fd1c5;
+  --after: #ffb454;
+  --before: #6b7394;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(124, 108, 255, 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(79, 209, 197, 0.15), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 20px 32px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.grad-emoji { filter: drop-shadow(0 4px 12px rgba(124, 108, 255, 0.6)); }
+
+.tagline {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 auto 28px;
+  max-width: 560px;
+}
+
+.birth-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-soft);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.birth-form label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.birth-form input,
+.birth-form select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  width: 110px;
+}
+
+.birth-form select { width: 76px; }
+
+.birth-form input:focus,
+.birth-form select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.birth-form button {
+  background: linear-gradient(135deg, var(--accent), #5a8bff);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.birth-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(124, 108, 255, 0.45);
+}
+
+.form-error {
+  width: 100%;
+  margin: 6px 0 0;
+  color: #ff8f8f;
+  font-size: 0.9rem;
+}
+
+.results {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 20px 60px;
+}
+
+.graduation-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(124, 108, 255, 0.18), rgba(79, 209, 197, 0.12));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 22px;
+}
+
+.banner-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.grad-year {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #a99cff, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.banner-stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.stat { text-align: right; }
+.stat span {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.stat small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  max-width: 180px;
+  display: inline-block;
+  line-height: 1.35;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  background: var(--bg-soft);
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab:hover { color: var(--text); border-color: var(--accent); }
+
+.tab.active {
+  background: var(--subject-color, var(--accent));
+  border-color: transparent;
+  color: #0e1120;
+  font-weight: 700;
+}
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--subject-color, var(--accent));
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card .school {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.card .school strong { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px; }
+
+.card .reality {
+  margin: 0;
+  color: #cdd4f5;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.card .reality strong { color: var(--accent-2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px; }
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-top: auto;
+}
+
+.badge.after {
+  background: rgba(255, 180, 84, 0.15);
+  color: var(--after);
+  border: 1px solid rgba(255, 180, 84, 0.4);
+}
+
+.badge.before {
+  background: rgba(107, 115, 148, 0.15);
+  color: var(--before);
+  border: 1px solid rgba(107, 115, 148, 0.4);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+.disclaimer {
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .stat { text-align: left; }
+  .graduation-banner { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Said&hellip; — What You Learned That Was Later Disproven</title>
+  <meta name="description" content="Enter your birth year, get your high school graduation year, and see school-taught 'facts' that have since been disproven." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>School Said&hellip; <span class="grad-emoji">🎓</span></h1>
+    <p class="tagline">
+      Enter your birth year. We&rsquo;ll figure out when you graduated high school &mdash;
+      then show you things you were taught in school that have since been disproven.
+    </p>
+
+    <form id="birth-form" class="birth-form" autocomplete="off">
+      <label for="birth-year">Birth year</label>
+      <input id="birth-year" name="birth-year" type="number" min="1900" max="2012"
+             placeholder="e.g. 1985" required inputmode="numeric" />
+      <label for="grad-age">Graduated at age</label>
+      <select id="grad-age" name="grad-age">
+        <option value="17">17</option>
+        <option value="18" selected>18</option>
+        <option value="19">19</option>
+      </select>
+      <button type="submit">Calculate</button>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+  </header>
+
+  <main id="results" class="results" hidden>
+    <section class="graduation-banner">
+      <div>
+        <p class="banner-label">Born <span id="born-out"></span> &rarr; graduated high school in</p>
+        <p class="grad-year" id="grad-year-out"></p>
+      </div>
+      <div class="banner-stats">
+        <div class="stat"><span id="years-since"></span><small>years since graduation</small></div>
+        <div class="stat"><span id="after-count"></span><small>of <span id="total-count"></span> facts disproven <em>after</em> you graduated</small></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <label class="filter-toggle">
+        <input type="checkbox" id="only-after" />
+        Only show facts disproven after my graduation
+      </label>
+    </div>
+
+    <section id="cards" class="cards" aria-live="polite"></section>
+
+    <p class="disclaimer">
+      Graduation year assumes starting school around age 6 (US-style). &ldquo;Disproven&rdquo;
+      years are approximate consensus years, not exact dates. This is educational
+      entertainment, not a history dissertation.
+    </p>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

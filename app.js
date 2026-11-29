@@ -1,0 +1,131 @@
+(function () {
+  "use strict";
+
+  var form = document.getElementById("birth-form");
+  var birthInput = document.getElementById("birth-year");
+  var gradAgeSelect = document.getElementById("grad-age");
+  var errorEl = document.getElementById("form-error");
+  var results = document.getElementById("results");
+  var bornOut = document.getElementById("born-out");
+  var gradYearOut = document.getElementById("grad-year-out");
+  var yearsSinceEl = document.getElementById("years-since");
+  var afterCountEl = document.getElementById("after-count");
+  var totalCountEl = document.getElementById("total-count");
+  var tabsEl = document.getElementById("tabs");
+  var cardsEl = document.getElementById("cards");
+  var onlyAfterToggle = document.getElementById("only-after");
+
+  var currentYear = new Date().getFullYear();
+  var state = { birthYear: null, gradYear: null, activeSubject: SUBJECTS[0].id };
+
+  function allFacts() {
+    var list = [];
+    SUBJECTS.forEach(function (s) {
+      s.facts.forEach(function (f) {
+        list.push({ subject: s, myth: f.myth, reality: f.reality, since: f.since });
+      });
+    });
+    return list;
+  }
+
+  function badgeFor(fact, gradYear) {
+    if (fact.since > gradYear) {
+      var delta = fact.since - gradYear;
+      return {
+        cls: "after",
+        text: "Disproven " + fact.since + " — " + delta + (delta === 1 ? " year" : " years") + " after you graduated"
+      };
+    }
+    return {
+      cls: "before",
+      text: "Debunked " + fact.since + " — yet still taught in " + gradYear
+    };
+  }
+
+  function renderTabs() {
+    tabsEl.innerHTML = "";
+    SUBJECTS.forEach(function (s) {
+      var btn = document.createElement("button");
+      btn.className = "tab" + (s.id === state.activeSubject ? " active" : "");
+      btn.style.setProperty("--subject-color", s.color);
+      btn.setAttribute("role", "tab");
+      btn.textContent = s.icon + " " + s.name + " (" + s.facts.length + ")";
+      btn.addEventListener("click", function () {
+        state.activeSubject = s.id;
+        renderTabs();
+        renderCards();
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function renderCards() {
+    var subject = SUBJECTS.find(function (s) { return s.id === state.activeSubject; });
+    var onlyAfter = onlyAfterToggle.checked;
+    var facts = subject.facts
+      .filter(function (f) { return !onlyAfter || f.since > state.gradYear; })
+      .slice()
+      .sort(function (a, b) { return b.since - a.since; });
+
+    cardsEl.innerHTML = "";
+    if (facts.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Every fact in this subject was debunked before " + state.gradYear + " — nothing left to surprise you here.";
+      cardsEl.appendChild(empty);
+      return;
+    }
+
+    facts.forEach(function (f) {
+      var badge = badgeFor(f, state.gradYear);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.style.setProperty("--subject-color", subject.color);
+      card.innerHTML =
+        '<p class="school"><strong>Taught in school</strong>' + escapeHtml(f.myth) + "</p>" +
+        '<p class="reality"><strong>What we know now</strong>' + escapeHtml(f.reality) + "</p>" +
+        '<span class="badge ' + badge.cls + '">' + badge.text + "</span>";
+      cardsEl.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function handleSubmit(ev) {
+    ev.preventDefault();
+    var birthYear = parseInt(birthInput.value, 10);
+    var gradAge = parseInt(gradAgeSelect.value, 10);
+
+    if (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear - 15) {
+      errorEl.textContent = "Please enter a birth year between 1900 and " + (currentYear - 15) + ".";
+      errorEl.hidden = false;
+      return;
+    }
+    errorEl.hidden = true;
+
+    state.birthYear = birthYear;
+    state.gradYear = birthYear + gradAge;
+
+    bornOut.textContent = birthYear;
+    gradYearOut.textContent = state.gradYear;
+    yearsSinceEl.textContent = Math.max(currentYear - state.gradYear, 0);
+
+    var facts = allFacts();
+    totalCountEl.textContent = facts.length;
+    afterCountEl.textContent = facts.filter(function (f) { return f.since > state.gradYear; }).length;
+
+    results.hidden = false;
+    renderTabs();
+    renderCards();
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("submit", handleSubmit);
+  onlyAfterToggle.addEventListener("change", renderCards);
+})();
