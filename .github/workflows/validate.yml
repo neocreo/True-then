@@ -31,6 +31,10 @@ jobs:
             s.facts.forEach(f => {
               n++;
               if (!f.myth || !f.reality || !Number.isInteger(f.since)) throw new Error('bad fact in ' + s.id);
+              if (!Array.isArray(f.sources) || f.sources.length === 0) throw new Error('no sources in ' + s.id + ': ' + f.myth.slice(0, 40));
+              f.sources.forEach(src => {
+                if (!src.label || typeof src.url !== 'string' || !src.url.startsWith('https://')) throw new Error('bad source in ' + s.id + ': ' + JSON.stringify(src));
+              });
             });
           });
           console.log('OK: ' + S.length + ' subjects, ' + n + ' facts');

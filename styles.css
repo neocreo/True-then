@@ -291,6 +291,26 @@ body {
   border: 1px solid var(--card-border);
 }
 
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 10px;
+}
+
+.sources strong {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sources a { color: var(--accent-2); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
 .empty {
   grid-column: 1 / -1;
   text-align: center;
