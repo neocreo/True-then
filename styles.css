@@ -87,6 +87,8 @@ body {
 
 .birth-form select { width: 76px; }
 
+.birth-form select#region { width: 170px; }
+
 .birth-form input:focus,
 .birth-form select:focus {
   outline: 2px solid var(--accent);
